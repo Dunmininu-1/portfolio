@@ -269,6 +269,86 @@
 <p>
     <strong>Tool:</strong> Microsoft Excel.
 </p>
+
+        <section>
+    <h2> PostgreSQL Analysis</h2>
+
+    <p>
+        PostgreSQL was used to validate the customer records and calculate
+        churn rates across key customer groups. The screenshots below show
+        selected query results from the analysis.
+    </p>
+
+    <h3>Overall Churn Summary</h3>
+    <div class="dashboard-image">
+        <img src="number%20of%20churned%20customers.png"
+             alt="PostgreSQL overall customer and churn counts">
+    </div>
+    <p>
+        The dataset contains 7,043 customers. Of these, 1,869 had churned,
+        while 5,174 had remained. The overall churn rate was 26.54%.
+    </p>
+
+    <h3>Churn by Contract</h3>
+    <div class="dashboard-image">
+        <img src="contract.png"
+             alt="PostgreSQL churn analysis by contract type">
+    </div>
+    <p>
+        Churn varied across contract types. Month-to-month customers had a
+        42.71% churn rate, compared with 11.27% for one-year contracts and
+        2.83% for two-year contracts. These results show an association between
+        contract type and churn in this dataset.
+    </p>
+
+    <h3>Churn by Tenure and Payment Method</h3>
+    <div class="dashboard-image">
+        <img src="Tenure_PaymentMethod_Analysis.png"
+             alt="PostgreSQL churn analysis by tenure group and payment method">
+    </div>
+    <p>
+        Churn rates generally declined across the longer-tenure groups.
+        Electronic-check customers had the highest churn rate within each
+        tenure group shown. This combined view highlights customer segments
+        for further investigation; it does not establish why customers left.
+    </p>
+
+    <h3>Churn by Tech Support</h3>
+    <div class="dashboard-image">
+        <img src="techsupport.png"
+             alt="PostgreSQL churn analysis by tech support">
+    </div>
+    <p>
+        Customers without tech support had a 41.64% churn rate. The rate was
+        15.17% among customers with tech support. Customers with no internet
+        service formed a separate group, with a 7.40% churn rate. These
+        differences are associations and do not prove that tech support
+        prevents churn.
+    </p>
+
+    <h3>Average Monthly Charges by Churn Status</h3>
+    <div class="dashboard-image">
+        <img src="MonthlyCharge.png"
+             alt="PostgreSQL monthly charge analysis by churn status">
+    </div>
+    <p>
+        Customers who churned had an average monthly charge of $74.44, compared
+        with $61.27 for customers who stayed. This difference may warrant
+        further review of pricing and perceived value, but it does not show
+        that higher charges caused churn.
+    </p>
+
+    <h3>Missing TotalCharges Values</h3>
+    <div class="dashboard-image">
+        <img src="totalchargeNULL.png"
+             alt="PostgreSQL review of missing TotalCharges values">
+    </div>
+    <p>
+        Eleven records had a missing TotalCharges value. All 11 had a tenure
+        of zero months and were marked as not churned. The missing values were
+        retained as missing rather than replaced with assumed amounts.
+    </p>
+</section>
         
         <div class="kpi-grid">
             <div class="kpi">
