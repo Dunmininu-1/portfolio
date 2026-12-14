@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Telco Customer Churn Analysis | Portfolio</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f8;
+            color: #263238;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #00A6A6;
+            color: white;
+            padding: 45px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+
+        header p {
+            margin: 5px 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        h2 {
+            color: #087F83;
+            margin-top: 0;
+            border-bottom: 2px solid #e0f0f0;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #34495e;
+        }
+
+        ul, ol {
+            padding-left: 24px;
+        }
+
+        .highlight {
+            background: #e8f6f6;
+            border-left: 5px solid #00A6A6;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .kpi {
+            background: #eff8f8;
+            padding: 18px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .kpi strong {
+            display: block;
+            font-size: 1.5rem;
+            color: #087F83;
+        }
+
+        .dashboard-image {
+            background: #f4f6f8;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+            border: 1px solid #dce5e5;
+            border-radius: 8px;
+        }
+
+        .dashboard-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+
+        a {
+            color: #087F83;
+        }
+
+        .back-link {
+            display: inline-block;
+            background: #00A6A6;
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        footer {
+            background: #1a2e4a;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.7rem;
+            }
+
+            section {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Telco Customer Churn Analysis</h1>
+    <p>Understanding Customer Churn and Retention Opportunities</p>
+    <p>Data Analytics Portfolio Project</p>
+</header>
+
+<main class="container">
+
+    <section>
+        <h2>1. Project Overview</h2>
+
+        <p>
+            This project analyzes customer churn in a telecommunications
+            dataset containing 7,043 customers. The analysis uses Excel,
+            PostgreSQL, Python and Power BI to validate the data, explore
+            churn patterns, compare prediction models and present findings
+            in an interactive dashboard.
+        </p>
+
+        <p>
+            The objective is to help business teams understand which customer
+            groups have higher observed churn rates and identify areas to
+            investigate for retention.
+        </p>
+
+        <div class="highlight">
+            <strong>Project focus:</strong> Data validation, exploratory
+            analysis, customer segmentation, churn prediction and
+            communication of retention insights.
+        </div>
+    </section>
+
+    <section>
+        <h2>2. Project Objectives</h2>
+
+        <ul>
+            <li>Validate customer records, IDs and missing values.</li>
+            <li>Analyze churn across tenure, contract, payment and service groups.</li>
+            <li>Compare monthly and total charges by churn status.</li>
+            <li>Train and compare logistic regression and decision tree models.</li>
+            <li>Build an interactive Power BI dashboard with three switchable views.</li>
+            <li>Provide recommendations while distinguishing association from cause.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>3. Data Source and Documentation</h2>
+
+        <p>
+            The analysis uses the IBM Telco Customer Churn CSV dataset supplied
+            for this project.
+        </p>
+
+        <p>
+            <strong>Records:</strong> 7,043 customers<br>
+            <strong>Columns:</strong> 21<br>
+            <strong>Analysis tools:</strong> Excel, PostgreSQL, Python and Power BI
+        </p>
+
+        <p>
+            The dataset is a customer snapshot. It does not include dated churn
+            events, so it cannot be used to create a historical churn trend.
+        </p>
+    </section>
+
+    <section>
+        <h2>4. Customer Factors Analyzed</h2>
+
+        <ul>
+            <li><strong>Customer profile:</strong> Gender, senior citizen status, partner and dependents.</li>
+            <li><strong>Tenure and contract:</strong> Customer tenure and contract type.</li>
+            <li><strong>Billing:</strong> Payment method, paperless billing and charges.</li>
+            <li><strong>Services:</strong> Internet service, phone service, tech support and other services.</li>
+            <li><strong>Outcome:</strong> Whether the customer churned.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>5. Data Preparation and Validation</h2>
+
+        <p>
+            The data was imported into PostgreSQL and loaded into Python for
+            analysis. Validation confirmed that customer records were unique
+            and identified missing values in <em>TotalCharges</em>.
+        </p>
+
+        <h3>Validation results</h3>
+
+        <ul>
+            <li>Rows: 7,043</li>
+            <li>Unique customer IDs: 7,043</li>
+            <li>Duplicate rows: 0</li>
+            <li>Duplicate customer IDs: 0</li>
+            <li>Missing TotalCharges values: 11</li>
+        </ul>
+
+        <div class="highlight">
+            <strong>Data handling:</strong> The 11 missing TotalCharges values
+            were kept as missing rather than replaced with assumed amounts.
+        </div>
+    </section>
+
+    <section>
+        <h2>6. Analysis and Power BI Dashboard</h2>
+
+        <p>
+            Excel, PostgreSQL and Python were used to examine customer churn.
+            The Power BI report presents three views on one canvas:
+            Executive Overview, Customer Behaviour and Predictive Insights.
+            Bookmark buttons switch between the views and dropdown slicers
+            allow users to filter the report.
+        </p>
+
+        <div class="kpi-grid">
+            <div class="kpi">
+                <span>Total Customers</span>
+                <strong>7,043</strong>
+            </div>
+
+            <div class="kpi">
+                <span>Churned Customers</span>
+                <strong>1,869</strong>
+            </div>
+
+            <div class="kpi">
+                <span>Overall Churn Rate</span>
+                <strong>26.54%</strong>
+            </div>
+
+            <div class="kpi">
+                <span>Retained Customers</span>
+                <strong>5,174</strong>
+            </div>
+        </div>
+
+        <h3>Executive Overview</h3>
+        <div class="dashboard-image">
+            <img src="Executive_Overview_Dashboard.png"
+                 alt="Telco customer churn Executive Overview dashboard">
+        </div>
+
+        <h3>Customer Behaviour</h3>
+        <div class="dashboard-image">
+            <img src="Customer_Behaviour_Dashboard.png"
+                 alt="Telco customer churn Customer Behaviour dashboard">
+        </div>
+
+        <h3>Predictive Insights</h3>
+        <div class="dashboard-image">
+            <img src="Predictive_Insight_Dashboard.png"
+                 alt="Telco customer churn Predictive Insights dashboard">
+        </div>
+
+        <p>
+            <a href="Telco_Customer_Churn.pbix.pbix">Download the Power BI dashboard</a>
+        </p>
+    </section>
+
+    <section>
+        <h2>7. Key Findings</h2>
+
+        <ul>
+            <li>
+                Overall churn was 26.54%: 1,869 of 7,043 customers.
+            </li>
+            <li>
+                Churn was 47.44% among customers with 0–12 months of tenure,
+                compared with 9.51% among customers with 49–72 months.
+            </li>
+            <li>
+                Month-to-month customers had a 42.71% churn rate. The rates
+                for one-year and two-year contracts were 11.27% and 2.83%.
+            </li>
+            <li>
+                Electronic-check customers had the highest churn rate among
+                payment methods, at 45.29%.
+            </li>
+            <li>
+                Fiber-optic customers had a 41.89% churn rate.
+            </li>
+            <li>
+                Customers without tech support had a 41.64% churn rate,
+                compared with 15.17% among customers with tech support.
+            </li>
+            <li>
+                Average monthly charges were $74.44 for churned customers and
+                $61.27 for customers who stayed.
+            </li>
+        </ul>
+
+        <p>
+            These findings describe associations in the dataset. They do not,
+            by themselves, establish why customers left.
+        </p>
+    </section>
+
+    <section>
+        <h2>8. Churn Prediction Models</h2>
+
+        <p>
+            Logistic regression and a decision tree were evaluated on a
+            held-out test set of 1,409 customers.
+        </p>
+
+        <ul>
+            <li><strong>Logistic regression:</strong> Accuracy 0.806, precision 0.657, recall 0.559, F1 0.604, ROC-AUC 0.842.</li>
+            <li><strong>Decision tree:</strong> Accuracy 0.798, precision 0.635, recall 0.567, F1 0.599, ROC-AUC 0.830.</li>
+            <li><strong>Always-predict-No baseline:</strong> Accuracy 0.735, precision 0, recall 0, F1 0, ROC-AUC 0.500.</li>
+        </ul>
+
+        <div class="highlight">
+            <strong>Model interpretation:</strong> Predictions are estimates,
+            not confirmed future cancellations. A churn model alone cannot
+            show which retention action will prevent a customer from leaving.
+        </div>
+    </section>
+
+    <section>
+        <h2>9. Recommendations</h2>
+
+        <ol>
+            <li>Review onboarding and support during customers’ first year.</li>
+            <li>Investigate the electronic-check billing experience and payment options.</li>
+            <li>Review pricing, service quality and support for higher-churn customer groups.</li>
+            <li>Test retention actions and measure their results before scaling them.</li>
+        </ol>
+    </section>
+
+    <section>
+        <h2>10. Limitations</h2>
+
+        <ul>
+            <li>The dataset is a snapshot without dated churn events, so it cannot show historical churn trends.</li>
+            <li>The analysis identifies associations, not causes.</li>
+            <li>The models were evaluated on one train/test split; performance may differ on future customers.</li>
+            <li>The model does not establish which retention intervention will work.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>11. Tools and Project Files</h2>
+
+        <ul>
+            <li>Microsoft Excel</li>
+            <li>PostgreSQL and pgAdmin</li>
+            <li>Python, pandas and scikit-learn</li>
+            <li>Microsoft Power BI</li>
+        </ul>
+
+        <p>
+            <a href="Telco_Churn_Analysis.ipynb">Open the Python notebook</a><br>
+            <a href="Executive_Report.md">Read the executive report</a>
+        </p>
+    </section>
+
+    <a class="back-link" href="index.html">Back to Portfolio</a>
+
+</main>
+
+<footer>
+    <p>Telco Customer Churn Analysis | Data Analytics Portfolio</p>
+    <p>Excel · PostgreSQL · Python · Power BI</p>
+</footer>
+
+</body>
+</html>
