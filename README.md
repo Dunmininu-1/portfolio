@@ -147,3 +147,119 @@ The analysis is limited to six indicators and the 2010–2025 period. Export and
 - Dashboard design and interactive filtering
 - Communicating findings and limitations
 
+  # Retail Sales and Returns Analysis
+
+## Project overview
+
+This project analyzes **49,222 retail transaction records** to understand sales performance, order outcomes, customer spending patterns and product returns.
+
+PostgreSQL was used to validate the data and investigate business questions. Power Query and Power BI were then used to prepare the data, create analytical measures and build interactive dashboards.
+
+## Business questions
+
+- How much sales revenue was generated?
+- How many orders were completed, cancelled or returned?
+- How did sales change over time?
+- Which product categories and cities generated the most sales?
+- Which payment methods contributed most to sales?
+- Which products and locations were associated with returned orders?
+- How much sales value was associated with returned orders?
+
+## Key metrics
+
+| Metric              | Result |
+| ------------------- | -----: |
+| Transaction records | 49,222 |
+| Total sales         | ₦3.44M |
+| Average order value | ₦69.99 |
+| Return rate         |  3.06% |
+
+## Data validation
+
+Order IDs were present and unique. The analysis also reviewed duplicate records, missing values and unusual transaction values.
+
+The investigation identified:
+
+- 18 transactions with negative quantities
+- 19 transactions with negative sales and negative order values
+- 5 transactions with zero quantity, sales and order value
+- Negative-sales transactions marked with a Completed status
+
+These records were investigated rather than removed without understanding their context.
+
+## PostgreSQL analysis
+
+PostgreSQL was used to examine order performance by status, sales over time, customer spending and tenure, product category and city performance, payment methods and returned orders.
+
+Selected screenshots from the analysis:
+
+### Order status performance
+
+![Order status performance](Order-Status-Performance.png)
+
+
+### Customer tenure and spending
+
+![Customer tenure and spending](customer-tenure-spending.png)
+
+
+
+Longer-tenured customers showed higher average order activity and spending in the analysis.
+
+### Data quality investigation
+
+![Data quality summary](Data-Quality-Summary.png)
+
+
+### Category issue rate
+
+![Category issue rate](Category-Issue-Rate.png)
+
+
+## Power BI dashboard
+
+The report contains two analytical pages:
+
+1. **Sales Overview** — sales, orders, trends, categories, cities, payment methods, and customer segments.
+2. **Returned Orders Analysis** — return rate, returned sales, trends, cities, categories, products, payment methods, and order-level details.
+
+Interactive slicers allow users to explore results by city, category, order status, and date.
+
+### Sales Overview
+
+![Sales Overview dashboard](sales-overview.png)
+
+
+### Returned Orders Analysis
+
+![Returned Orders Analysis dashboard](returned-order-analysis.png)
+
+
+## Key findings
+
+- Completed orders represented **91.98%** of all orders and generated approximately **₦3.16 million** in sales.
+- Returned orders represented **3.06%** of total orders, with returned sales of approximately **₦101,815**.
+- Tablets had the highest returned sales among the highlighted products at approximately **₦10,439**, followed by mechanical keyboards at approximately **₦10,053**.
+- Gateway payments accounted for approximately **₦52,591** in returned sales, the largest amount among the payment methods analyzed.
+- Some negative-sales transactions were marked Completed, demonstrating why unusual records should be investigated before making business decisions.
+
+## Recommendations
+
+1. Review negative and zero-value transactions, especially records marked Completed, to determine whether they are valid adjustments or need correction.
+2. Investigate return reasons for products with higher returned sales before changing product descriptions, quality checks or customer support.
+3. Examine gateway-payment returns to determine whether the result reflects payment volume, transaction value or a specific issue.
+4. Monitor order completion, cancellation and return rates over time.
+
+These are areas for further investigation. The analysis does not establish the causes of returns or prove that a particular change will reduce them.
+
+## Tools and skills
+
+- PostgreSQL
+- Power BI
+- Power Query
+- DAX
+- Data validation and exploratory analysis
+- KPI reporting and dashboard design
+- Communicating findings and limitations
+
+
