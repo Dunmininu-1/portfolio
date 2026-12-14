@@ -80,3 +80,70 @@ The analysis identifies groups for further investigation; it does not show which
 ![Customer Behaviour](Customer_Behaviour_Dashboard.png)
 
 ![Predictive Insights](Predictive_Insight_Dashboard.png)
+
+
+
+# Nigeria Economic Indicators Analysis (2010–2025)
+
+## Project overview
+
+This project analyzes six economic and demographic indicators for Nigeria from 2010 to 2025. Using Microsoft Excel, I prepared and validated World Bank data, calculated summary statistics and created an interactive dashboard to explore changes over time.
+
+## Objectives
+
+- Review and organize the selected indicator data.
+- Calculate average, minimum and maximum values.
+- Visualize indicator changes across the selected years.
+- Build an Excel dashboard with KPI cards and a year slicer.
+- Communicate findings and limitations clearly.
+
+## Data source
+
+Data was obtained from the World Bank’s [World Development Indicators](https://databank.worldbank.org/source/world-development-indicators).
+
+- **Country:** Nigeria
+- **Country code:** NGA
+- **Period:** 2010–2025
+
+The workbook retains the original data and the Series–Metadata sheet for reference.
+
+## Indicators analyzed
+
+- GDP growth (annual %)
+- Inflation, consumer prices (annual %)
+- Total population
+- Unemployment, total (ILO modeled estimate)
+- Foreign direct investment, net inflows (% of GDP)
+- Current account balance (% of GDP)
+
+## Data preparation and validation
+
+A cleaned-data sheet and an analysis table were prepared from the original data. Validation checks confirmed that the selected values were numeric, no missing values were found for the selected indicators and period, no duplicate indicator names were found and four spot checks matched the source data. Valid negative values were retained.
+
+## Dashboard and analysis
+
+The Excel dashboard includes six indicator charts, KPI cards, a year slicer and a section summarizing selected findings. Summary statistics include the average, minimum and maximum for each indicator.
+
+## Selected findings
+
+- Average GDP growth: **2.93%**
+- Average inflation: **15.50%**
+- Highest inflation: **33.24% in 2024**
+- Lowest GDP growth: **−6.37% in 2020**
+- Lowest current account balance: **−3.13% of GDP in 2015**
+
+These results describe patterns in the selected data; they do not establish the causes of economic changes.
+
+## Limitations
+
+The analysis is limited to six indicators and the 2010–2025 period. Export and import growth indicators were excluded because usable values were unavailable in the selected data. Indicator definitions and methods can differ, so results should be interpreted alongside the World Bank metadata.
+
+## Tools and skills
+
+- Microsoft Excel
+- Data preparation and validation
+- Descriptive statistics
+- PivotTables and PivotCharts
+- Dashboard design and interactive filtering
+- Communicating findings and limitations
+
